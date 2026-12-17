@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0A0A14;
+    color: #18181B;
+    font-family: 'Sora', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #0A0A14;
+  }
+}
+
+/* Global inline SVG turbulence noise wrapper at exact 0.05 opacity */
+.vapor-noise-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.05;
+}
+
+/* Magnetic button physics — Fixed Design System */
+.btn-magnetic {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.38s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow 0.38s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    border-color 0.3s ease;
+  will-change: transform;
+}
+
+.btn-magnetic:hover {
+  transform: scale(1.03);
+}
+
+.btn-magnetic:active {
+  transform: scale(0.98);
+}
+
+.btn-slide-layer {
+  transition: transform 0.44s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Interactive link lift */
+.link-lift {
+  transition:
+    transform 0.24s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    color 0.24s ease,
+    opacity 0.24s ease;
+}
+
+.link-lift:hover {
+  transform: translateY(-1px);
+}
+
+/* Card 1 — Diagnostic Shuffler spring bounce */
+.shuffler-spring {
+  transition:
+    transform 0.72s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.52s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.52s ease;
+}
+
+/* Card 2 — Telemetry Typewriter blinking plasma cursor */
+@keyframes plasmaBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: plasmaBlink 0.95s infinite;
+}
+
+/* Footer System Operational pulsing green dot (zero Tailwind color utility violation) */
+@keyframes operationalPulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 9px rgba(34, 197, 94, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+.status-dot-operational {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  background-color: #22C55E;
+  animation: operationalPulse 2.2s infinite;
+}
+
+/* Protocol Card 2 — Scanning horizontal laser beam */
+@keyframes laserSweep {
+  0% {
+    top: 4%;
+    opacity: 0.35;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    top: 94%;
+    opacity: 0.35;
+  }
+}
+
+.laser-scan-beam {
+  animation: laserSweep 3.4s cubic-bezier(0.42, 0, 0.58, 1) infinite alternate;
+}
+
+/* Protocol Card 3 — EKG Stroke-Dashoffset Waveform */
+@keyframes ekgFlow {
+  0% {
+    stroke-dashoffset: 640;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ekg-wave-path {
+  stroke-dasharray: 320;
+  animation: ekgFlow 2.6s linear infinite;
+}
+
+/* Protocol Card 1 — Slow geometric rotation */
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slowSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.spin-orbit-slow {
+  animation: slowSpin 26s linear infinite;
+  transform-origin: center;
+}
+
+.spin-orbit-reverse {
+  animation: slowSpinReverse 18s linear infinite;
+  transform-origin: center;
+}
+
+/* Custom sleek Void/Plasma scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(123, 97, 255, 0.38);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(123, 97, 255, 0.72);
+}
